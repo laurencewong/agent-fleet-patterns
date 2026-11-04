@@ -157,19 +157,54 @@ MIT licensed.
 
 ## Quickstart
 
-TODO(repo-evals): the one command or link to get going, and how long setup takes.
+```sh
+git clone https://github.com/laurencewong/agent-fleet-patterns
+cd agent-fleet-patterns
+bash boundary/tests/boundary.test.sh
+```
+
+That runs offline in under a minute and shows the boundary deciding real calls.
+All five suites (see "Running the tests") take about two minutes on a laptop.
+Then pick the one pattern you need and follow its folder README: `boundary/`
+to put a hook in front of headless agents, `headless-runner/` for a daily
+`claude -p` job (`DRYRUN=1` first), `spotter/` for a ranked digest,
+`dispatcher/` to keep a live agent answering. Each one is a copy-and-adapt
+starting point, not a package you install.
 
 ## Limitations
 
-TODO(repo-evals): what it does not do, stated honestly.
+- **Patterns, not a framework.** There is no installer and no versioned API.
+  You copy a folder and change it. Fixes here won't reach your copy.
+- **Built on one Mac.** The scripts assume macOS, bash 3.2, and launchd. They
+  should port to Linux with cron, but that isn't tested.
+- **Claude Code specific in places.** The boundary hook speaks Claude Code's
+  PreToolUse format, and `capacity.sh` reads Claude usage through ccusage.
+- **Known holes, stated in the folder READMEs.** The approver identity is
+  asserted, not signed. The grounding gate lets small integers (10 or less)
+  through by default. The spotter only uses free public sources.
+- **No support promise.** Issues are welcome. Answers are best effort.
 
 ## Privacy and data
 
-TODO(repo-evals): where your data goes, who can see it, what is stored and where.
+Nothing here phones home, and there is no telemetry. The tests use temp
+directories and fakes, need no network, and never call a real model.
+
+When you run the patterns for real:
+
+- **boundary** keeps its inbox, grants, and audit log in a local SQLite file
+  you choose. Audit rows are redacted before they're written.
+- **headless-runner** sends the facts file and prompt to your model provider
+  through `claude -p`, and the finished message to whatever `SEND_CMD` you set.
+- **spotter** fetches public sources (Hacker News, GitHub, RSS) and keeps
+  seen-state and source-trust files locally.
+- **dispatcher**'s watchdog reads your local Messages database, read-only, and
+  needs Full Disk Access to do it. That is a powerful grant. Give it to the
+  one process that runs the watchdog, and nothing else. Only the alert you
+  configure leaves the machine.
 
 ## License
 
 MIT. See [LICENSE](LICENSE).
 
 ---
-<sub>Built with Claude. TODO(repo-evals): swap in the token count from the build ledger (repo_tokens.py badge). If it saved you time, you can help cover the tokens ([Sponsor](https://github.com/sponsors/laurencewong)).</sub>
+<sub>Built with Claude. If it saved you time, you can help cover the tokens (see [Sponsor](https://github.com/sponsors/laurencewong)).</sub>

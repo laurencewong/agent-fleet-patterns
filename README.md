@@ -154,3 +154,22 @@ Requirements: bash 3.2+, python3, jq, sqlite3, PyYAML (spotter only). The tests
 use temp directories and fakes, need no network, and don't call a real model.
 
 MIT licensed.
+
+## Quickstart
+
+TODO(repo-evals): the one command or link to get going, and how long setup takes.
+
+## Limitations
+
+TODO(repo-evals): what it does not do, stated honestly.
+
+## Privacy and data
+
+TODO(repo-evals): where your data goes, who can see it, what is stored and where.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
+
+---
+<sub>Built with Claude. TODO(repo-evals): swap in the token count from the build ledger (repo_tokens.py badge). If it saved you time, you can help cover the tokens ([Sponsor](https://github.com/sponsors/laurencewong)).</sub>

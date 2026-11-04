@@ -1,0 +1,17 @@
+{
+  "standard": "Shared-repo standard",
+  "version": "1.0.0",
+  "tool": "repo-evals",
+  "graded_at": "2026-11-04",
+  "score_before_fix": 62.9,
+  "auto_fixed": [
+    "pr_faq_present",
+    "funding_yml",
+    "changelog",
+    "readme_quickstart",
+    "readme_limitations",
+    "readme_privacy",
+    "readme_license_section",
+    "readme_token_footer"
+  ]
+}

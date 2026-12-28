@@ -207,4 +207,4 @@ When you run the patterns for real:
 MIT. See [LICENSE](LICENSE).
 
 ---
-<sub>Built with Claude. If it saved you time, you can help cover the tokens (see [Sponsor](https://github.com/sponsors/laurencewong)).</sub>
+<sub>Built with Claude.</sub>
